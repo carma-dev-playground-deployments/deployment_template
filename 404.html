@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · carma playground deployments</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  (() => {
+    let saved = null;
+    try { saved = localStorage.getItem('carma-dev-dashboard:theme'); } catch { /* ignore */ }
+    document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  })();
+</script>
+<link rel="stylesheet" href="/fonts/nunito-sans.css">
+<link rel="stylesheet" href="/deployment_template/page.css">
+</head>
+<body>
+<div class="bar">
+  <a href="https://cismet.de" aria-label="cismet GmbH"><img class="wm-light" src="/cismet-wordmark-light.svg" alt="cismet"><img class="wm-dark" src="/cismet-wordmark-dark.svg" alt="cismet"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <a class="app" href="/">carma playground deployments</a>
+</div>
+
+<main>
+  <p class="kicker">carma · dev branch</p>
+  <h1>Page not found</h1>
+  <p>There is no page at <code id="path"></code>.</p>
+  <div class="actions" id="actions">
+    <a class="btn primary" href="/">All playground deployments</a>
+  </div>
+</main>
+
+<script>
+  document.getElementById('path').textContent = location.pathname;
+  const name = location.pathname.split('/')[1];
+  if (name && name !== 'deployment_template') {
+    document.getElementById('actions').insertAdjacentHTML('afterbegin',
+      `<a class="btn" href="/${encodeURIComponent(decodeURIComponent(name))}/">Start page of ${name.replace(/[&<>"']/g, '')}</a>`);
+  }
+</script>
+</body>
+</html>
